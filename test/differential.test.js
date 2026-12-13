@@ -41,12 +41,20 @@ function compare(pattern, text, flags) {
   }
 }
 
-for (const pattern of PATTERNS) {
-  for (const text of TEXTS) {
-    for (const flags of FLAGS) {
-      test(`differs from native for /${pattern}/${flags} on ${JSON.stringify(text)}`, () => {
-        compare(pattern, text, flags);
-      });
+function runCorpus(flags) {
+  let cases = 0;
+  for (const pattern of PATTERNS) {
+    for (const text of TEXTS) {
+      compare(pattern, text, flags);
+      cases++;
     }
   }
+  return cases;
+}
+
+for (const flags of FLAGS) {
+  test(`matches the native engine for every pattern with flags ${JSON.stringify(flags)}`, () => {
+    const cases = runCorpus(flags);
+    assert.equal(cases, PATTERNS.length * TEXTS.length);
+  });
 }
