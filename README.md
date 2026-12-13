@@ -55,6 +55,10 @@ regextrace --pattern <pattern> [--text <text> | --file <path>]
            [--max-steps N] [--max-trace N]
 ```
 
+Exit codes: 0 when the pattern matches, 1 when it does not, 2 for a usage error
+or a pattern this engine refuses. That makes it usable in a shell pipeline the
+way `grep` is.
+
 ## Supported syntax
 
 Literals, `.`, character classes with ranges and negation (`[a-z]`, `[^0-9]`),
