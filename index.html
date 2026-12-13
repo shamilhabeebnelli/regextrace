@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>regextrace</title>
+<link rel="stylesheet" href="./demo/style.css">
+<link rel="icon" href="./logo.svg">
+</head>
+<body>
+<header>
+  <img src="./logo.svg" alt="regextrace" width="36" height="36">
+  <div class="titles">
+    <h1>regextrace</h1>
+    <p>a regular expression engine that shows its work: every step, every live thread.</p>
+  </div>
+  <div class="actions">
+    <button id="catastrophic" type="button">catastrophic example</button>
+    <button id="linear" type="button">linear example</button>
+  </div>
+</header>
+
+<section class="controls">
+  <div class="row">
+    <span class="slash">/</span>
+    <input id="pattern" type="text" spellcheck="false" autocomplete="off" value="a(b|c)+d">
+    <span class="slash">/</span>
+    <input id="flags" type="text" spellcheck="false" autocomplete="off" value="" size="4" placeholder="ims">
+  </div>
+  <textarea id="text" spellcheck="false" rows="2">xxabcbcdyy</textarea>
+  <div class="limits">
+    <label>max steps <input id="maxSteps" type="number" value="20000" min="100" step="1000"></label>
+    <label>max trace <input id="maxTrace" type="number" value="2000" min="10" step="100"></label>
+  </div>
+</section>
+
+<section class="summary">
+  <div id="verdict" class="verdict">ready</div>
+  <div id="meta" class="meta"></div>
+</section>
+
+<main>
+  <div class="pane">
+    <h2>program</h2>
+    <div id="program" class="program"></div>
+  </div>
+  <div class="pane">
+    <h2>timeline</h2>
+    <input id="scrub" type="range" min="0" max="0" value="0" disabled>
+    <div id="stepinfo" class="stepinfo">no steps yet</div>
+    <div id="textview" class="textview"></div>
+    <ol id="steps" class="steps"></ol>
+  </div>
+</main>
+
+<footer>
+  <span id="status">a Pike VM: matching is linear in the text, the trace is what you cap</span>
+</footer>
+<script type="module" src="./demo/app.js"></script>
+</body>
+</html>
