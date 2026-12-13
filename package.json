@@ -1,0 +1,19 @@
+{
+  "name": "regextrace",
+  "version": "1.0.0",
+  "description": "a regular expression engine that shows its work: linear matching with a full step trace",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": { "regextrace": "./src/cli.js" },
+  "exports": {
+    ".": "./src/index.js",
+    "./vm": "./src/vm.js"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["regex", "regexp", "nfa", "thompson", "pike-vm", "debugging", "trace"],
+  "author": "Shamil Habeeb Nelli",
+  "license": "GPL-3.0-or-later",
+  "engines": { "node": ">=18" }
+}
